@@ -1,7 +1,7 @@
 ##References
-Variable: `$variable`
-Property: `$variable.Property`
-Method: `$variable.Method(ARGUMENTS)`
+* Variable: `$variable`
+* Property: `$variable.Property`
+* Method: `$variable.Method(ARGUMENTS)`
 
 ##Expressions
 * Reference: `$variable` `$variable.Property` `$variable.Method(ARGS)`
