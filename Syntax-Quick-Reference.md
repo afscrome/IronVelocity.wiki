@@ -21,7 +21,7 @@ Interpolated String | `"Hello $name"`
 Integer             | `1` `-75`
 Decimal             | `23.45` `-72.32`
 Boolean Literal     | `true` `false`
-List                | `[1 $bar "Hello"]`
+List                | `[1, $bar, "Hello"]`
 Range               | `[-2..2]` `[1..$count]`
 Maths               | `1 + 2.2` `3 - 6` `4 -5` `6 / 3` `5 % 3`
 Logical             | `$a && $b` `$c || $d` `!$e`
