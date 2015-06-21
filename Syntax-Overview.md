@@ -200,9 +200,22 @@ The list contains $list.Count items
 
 ##Range
 
-TODO: detail
-A range expression can be considered a short hand for writing a list with  `[6..3]` is equilivent to `[6,5,4,3]`
-The operands of a Range expression must both evaluate to integers. 
+A range expression can be considered as a list containing every number between a start and end point in order.  For example`[6..3]` can be considered is equivalent to `[6,5,4,3]`.  Range expressions are most often used with a foreach directive when some kind of counter is required  For example
+````
+#foreach($count in [5..1])
+$count...
+#end
+Thunderbirds are Go
+````
+would output
+````
+5...
+4...
+3...
+2...
+1...
+Thunderbirds are Go
+````
 
 ##Mathematical Expressions
 
