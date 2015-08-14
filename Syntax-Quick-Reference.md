@@ -21,8 +21,8 @@ Type                | Example Syntax
 Reference:          | `$variable` `$variable.Property` `$variable.Method(...)`
 String              | `'Hello World'`
 Interpolated String | `"Hello $name"`
-Integer             | `1`, `-74`
-Decimal             | `3.142`, `-2.72`
+Integer             | `1` `-74`
+Decimal             | `3.142` `-2.72`
 Boolean Literal     | `true` `false`
 List                | `[1, $foo, "Hello"]`
 Range               | `[-2..2]` `[1..$count]`
