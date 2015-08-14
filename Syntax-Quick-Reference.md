@@ -26,7 +26,7 @@ Decimal             | `23.45`
 Boolean Literal     | `true` `false`
 List                | `[1, $foo, "Hello"]`
 Range               | `[-2..2]` `[1..$count]`
-Maths               | `1 + 2.2` `3 - 6` `4 -5` `6 / 3` `5 % 3`
+Maths               | `1 + 2.2` `3 - 6` `4 * -5` `6 / 3` `5 % 3`
 Logical             | `$a && $b` `$c || $d` `!$e`
 Equality            | `$a == $b` `$c != 'hello'`
 Comparison          | `$i > 0` `10 < $x` `1.5 >= 4.9` `$x <= $y`
