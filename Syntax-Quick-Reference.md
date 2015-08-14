@@ -21,8 +21,8 @@ Type                | Example Syntax
 Reference:          | `$variable` `$variable.Property` `$variable.Method(...)`
 String              | `'Hello World'`
 Interpolated String | `"Hello $name"`
-Integer             | `1`
-Decimal             | `23.45`
+Integer             | `1`, `-74`
+Decimal             | `3.142`, `-2.72`
 Boolean Literal     | `true` `false`
 List                | `[1, $foo, "Hello"]`
 Range               | `[-2..2]` `[1..$count]`
@@ -31,7 +31,7 @@ Logical             | `$a && $b` `$c || $d` `!$e`
 Equality            | `$a == $b` `$c != 'hello'`
 Comparison          | `$i > 0` `10 < $x` `1.5 >= 4.9` `$x <= $y`
 Not                 | `!$bar`
-Negation            | `-1` `-3.14` `-$x'
+??Negation??        | ??`-$x`??
 
 ##Operator Precedence
 
@@ -40,7 +40,7 @@ Operators are listed in order of highest to lowest precedence
 Category            | Operators
 --------------------|-----------
 Primary             | 
-Unary               | `!`
+Unary               | `!` ??`-`??
 Multiplicative      | `*` `/` `%`
 Additive            | `+` `-`
 Relational          | `<` `>` `<=` `>=`
