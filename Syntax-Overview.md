@@ -22,7 +22,7 @@ The following however are not considered variables
 * $1Variable
 * $1.00
 
-The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com'.  Similarly 
+The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com`.  Similarly 
 
 #Properties & Methods
 
