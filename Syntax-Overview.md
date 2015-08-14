@@ -230,3 +230,49 @@ For example, the first two expressions below will set $x to be 11. The second ho
 
 ##Relational Expressions
 TODO: Equality & Comparison
+
+##Comments
+
+Comments allow you to put descriptive text into your template that can be seen when you're editing the template, but not shown when the template is rendered.  They can also be useful when troubleshooting as you can comment out portions of the code to stop them executing, then uncomment them as you're troubleshooting.
+
+Single line comments are designated by `##` - the '##' and anything beyond it on the line are ignored when the template is evaluated.  For example, the following template
+
+```velocity
+Hello
+## Single line comment
+World
+```
+would output
+
+```velocity
+Hello
+World
+```
+Another form of comment is the block comment.  Block comments can span multiple lines
+
+```velocity
+#*
+  This is a
+  multi line
+  block comment
+*#
+
+As well as any arbitrary range in the template - e.g. `Hello #* Cruel 8# world` would output `Hello  world`.
+
+For anyone familiar with block line comments in other programming languages, one thing to note is that block comments can be nested.  For example, the following script would not output anything.  (In many programming langues, the `Outer Comment Bottom *#` section would not be considered part of hte comment).
+
+```velocity
+#*
+    Outer Comment Top
+    #* Inner Comment *#
+    Outer Comment Bottom
+*#
+```
+
+TODO: Formal Comments.  Not sure what the purpose of this is, and why it's a third type of comment, and not a special case of block comments.
+```velocity
+#**
+This is a formal comment
+@author Jimmy Smith
+@version 5
+*#
