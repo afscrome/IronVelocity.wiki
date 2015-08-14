@@ -18,7 +18,7 @@
 ##Expressions
 Type                | Example Syntax
 --------------------|-----------
-Reference:          | `$variable` `$variable.Property` `$variable.Method(...)`
+Reference:          | `$variable` `$variable.Property` `$variable.Method(...)` `$variable.Property.Method(...)..` 
 String              | `'Hello World'`
 Interpolated String | `"Hello $name"`
 Integer             | `1` `-74`
