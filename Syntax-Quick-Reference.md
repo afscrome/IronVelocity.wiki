@@ -15,7 +15,7 @@
 * Formal:   `${reference}`
 * Silent Formal: `$!{reference}`
 
-##Expressions
+##Primary Expressions
 Type                | Example Syntax
 --------------------|-----------
 Reference:          | `$variable` `$variable.Property` `$variable.Method(...)` `$variable.Property.Method(...)..` 
@@ -31,6 +31,7 @@ Logical             | `$a && $b` `$c || $d` `!$e`
 Equality            | `$a == $b` `$c != 'hello'`
 Comparison          | `$i > 0` `10 < $x` `1.5 >= 4.9` `$x <= $y`
 Not                 | `!$bar`
+Parenthesised       | `(...)`
 ??Negation??        | ??`-$x`??
 
 ##Operator Precedence
@@ -39,7 +40,7 @@ Operators are listed in order of highest to lowest precedence
 
 Category            | Operators
 --------------------|-----------
-Primary             | 
+Primary             | `(...)`
 Unary               | `!` ??`-`??
 Multiplicative      | `*` `/` `%`
 Additive            | `+` `-`
