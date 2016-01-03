@@ -117,7 +117,7 @@ The if directive can be used for conditional output. In the simplest case, the i
 #end
 ````
 
-You can provide an optional block which is evaluated if the condition evaluates to FALSE.   
+You can provide an optional block which is evaluated if the condition evaluates to `false`.   
 
 ````
 #if($name == 'Jim')
@@ -127,7 +127,7 @@ You can provide an optional block which is evaluated if the condition evaluates 
 #end
 ````
 
-You can also test multiple conditions in the same #if directive through #elseif blocks. If multiple conditions match, only the first matching block is rendered to the output.
+You can also test multiple conditions in the same `#if` directive through `#elseif` blocks. If multiple conditions match, only the first matching block is rendered to the output.
 
 ````
 #if($number == 7)
@@ -156,9 +156,6 @@ This is purely syntactic sugar over nesting #if directives
    #end
 #end
 ````
-
-
-
 
 (I say almost equivalent because some of the whitespace in this example is significant. If you remove the indentation from the two examples, they produce identical results. )
 
@@ -256,8 +253,8 @@ Another form of comment is the block comment.  Block comments can span multiple 
   multi line
   block comment
 *#
-
-As well as any arbitrary range in the template - e.g. `Hello #* Cruel 8# world` would output `Hello  world`.
+```
+As well as any arbitrary range in the template - e.g. `Hello #* Cruel *# world` would output `Hello  world`.
 
 For anyone familiar with block line comments in other programming languages, one thing to note is that block comments can be nested.  For example, the following script would not output anything.  (In many programming langues, the `Outer Comment Bottom *#` section would not be considered part of hte comment).
 
