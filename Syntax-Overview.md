@@ -161,7 +161,7 @@ This is purely syntactic sugar over nesting #if directives
 
 ##Numeric Literals
 
-Numbers come in two forms, integers (`42`, `-5' and floating point numbers `3.142', `-2.718`)
+Numbers come in two forms, integers (`42`, `-5` and floating point numbers `3.142`, `-2.718`)
 
 ##Strings
 
@@ -175,6 +175,8 @@ $x
 ````
 
 would output `1,2,3,4,5,`
+
+If you need to use a quote character inside a string, you can use double quotes e.g. `'Jim''s Bag' or `"Jane said "Hello"" to Bob"`.
 
 ##Boolean Literals
 
@@ -256,7 +258,7 @@ Another form of comment is the block comment.  Block comments can span multiple 
 ```
 As well as any arbitrary range in the template - e.g. `Hello #* Cruel *# world` would output `Hello  world`.
 
-For anyone familiar with block line comments in other programming languages, one thing to note is that block comments can be nested.  For example, the following script would not output anything.  (In many programming langues, the `Outer Comment Bottom *#` section would not be considered part of hte comment).
+For anyone familiar with block comments in other programming languages, one thing to note is that block comments can be nested.  For example, the following script would not output anything.  (In many programming langues, `Outer Comment Bottom *#` would not be considered part of `the comment).
 
 ```velocity
 #*
