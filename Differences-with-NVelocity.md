@@ -1,6 +1,6 @@
 #New Features
 
-* New ANTLR based Parser.  This parser is easier to update, and fixes a few oddities or the old parser (e.g. $() and $.foo are now parsed as text which help with JQuery support)
+* New ANTLR based Parser.  This parser is easier to update, and fixes a few oddities or the old parser (e.g. `$()` and `$.foo` are now parsed as text which help with JQuery support)
 * Templates are compiled rather than interpreted - this results in faster execution time, although it does have a cost of a higher first time cost than NVelocity due to the time taken to compile & JIT the templates.
 * Support for native dictionary syntax `{key: value}`
 * Can use double quotes to escape a quote in a string literal, or interpolated string `John''s coat'`, `"foo "" bar"`
