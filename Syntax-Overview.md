@@ -17,12 +17,12 @@ The simplest reference is a variable - `$variable`.  This gets you the object in
 * `$variable_123`
 * `$variable-123`
 
-The following however are not considered variables
+The following however are not considered variables, and are rendered as text
 * `$-variable`
 * `$1Variable`
 * `$1.00`
 
-The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com`.  Similarly 
+The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com`.
 
 #Properties & Methods
 
