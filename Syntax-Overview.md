@@ -117,6 +117,12 @@ The if directive can be used for conditional output. In the simplest case, the i
 #end
 ````
 
+If the condition evaluates to a non boolean value, then the result is coerced to a boolean (that is `Null` is treated as `false`, all other values are considered `true`) 
+
+```
+#if(123)This evaluates to true, and will show this text #end
+#if($notSet)$notSet is null, so the condition evaluates to false and will not render this text#end
+```
 You can provide an optional block which is evaluated if the condition evaluates to `false`.   
 
 ````
