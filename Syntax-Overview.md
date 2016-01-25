@@ -10,17 +10,17 @@ A reference allows you to render code to the output.  A reference is either a va
 
 The simplest reference is a variable - `$variable`.  This gets you the object in the current template named 'variable'.  A variable name must start with a letter (a-z or A-Z), but after that can contain any alphanumeric character as well as '-' and '_'.  The following are examples of valid variables:
 
-* $variable
-* $VARIABLE
-* $VaRiAbLe
-* $variable123
-* $variable_123
-* $variable-123
+* `$variable`
+* `$VARIABLE`
+* `$VaRiAbLe`
+* `$variable123`
+* `$variable_123`
+* `$variable-123`
 
 The following however are not considered variables
-* $-variable
-* $1Variable
-* $1.00
+* `$-variable`
+* `$1Variable`
+* `$1.00`
 
 The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com`.  Similarly 
 
@@ -33,41 +33,41 @@ The variable ends at the invalid character, so `$name@example.com` will be outpu
 
 By default, if a reference is being rendered to output cannot be fully evaluated, the original reference is output.
 
-````
+```
 #set($name = 'John')
 $doesNotExist
 ${doesNotExist}
 $name.DoesNotExist
 $name.Length
 $name.Length.DoesNotExist
-````
+```
 would output
-````
+```
 $doesNotExist
 ${doesNotExist}
 $name.DoesNotExist
 4
 $name.Length.DoesNotExist
-````
+```
 
 If you don't want anything to be output if evaluation fails, then you can use a silent reference.  A  e.g. `$!variable`.  
 
-````
+```
 #set($name = 'John')
 $!doesNotExist
 $!{doesNotExist}
 $!name.DoesNotExist
 $!name.Length
 $!name.Length.DoesNotExist
-````
+```
 would output
-````
+```
 
 
 
 4
 
-````
+```
 
 Note that only the reference itself is silenced, any surrounding whitespace (including new lines) is not silenced)
  
@@ -75,18 +75,18 @@ Note that only the reference itself is silenced, any surrounding whitespace (inc
 
 Sometimes 
 
-````
+```
 #set($length = 6)
 #set($width = 4)
 $lengthX$width
-````
+```
 
 Velocity will render `$lengthX4` rather than `6x4` because it is looking for the variable named `lengthX` rather than `$length` followed by 'x' then '$width' then .  To work around this issue, we can use curly braces to make a formal reference which explicitly distinguishes the reference, from the text after it
-````
+```
 #set($length = 6)
 #set($width = 4)
 ${length}X${width}
-````
+```
 
 Formal references can also be combined with silent references by inserting a `!` after the `$`. E.g. `$!{variable}`, `$!{$variable.Method().Property}`
    
@@ -101,7 +101,7 @@ You assign to Properties on the left hand side, as well as variables.
 `#set($person.Surname = 'Smith')`
 
 If the right hand side evaluates to null, then no assignment is made.  For example, the output of the following example would be `Hello`.
-````
+```
 #set($x = 'Hello')
 #set($x = $notSet)
 $x
@@ -111,11 +111,11 @@ $x
 
 The if directive can be used for conditional output. In the simplest case, the inner content is only output if the condition evaluates to TRUE.
 
-````
+```
 #if($product.IsReleasedInFuture)
 	This product will be available from $product.ReleaseDate
 #end
-````
+```
 
 If the condition evaluates to a non boolean value, then the result is coerced to a boolean (that is `Null` is treated as `false`, all other values are considered `true`) 
 
@@ -125,17 +125,17 @@ If the condition evaluates to a non boolean value, then the result is coerced to
 ```
 You can provide an optional block which is evaluated if the condition evaluates to `false`.   
 
-````
+```
 #if($name == 'Jim')
     Your name is Jim
 #else
     Your name is not Jim
 #end
-````
+```
 
 You can also test multiple conditions in the same `#if` directive through `#elseif` blocks. If multiple conditions match, only the first matching block is rendered to the output.
 
-````
+```
 #if($number == 7)
    The number is 0
 #elseif($number > 0)
@@ -145,9 +145,9 @@ You can also test multiple conditions in the same `#if` directive through `#else
 #else
    The number is less than or equal to -3
 #end
-````
+```
 This is purely syntactic sugar over nesting #if directives
-````
+```
 #if($number == 7)
    The number is 0
 #else
@@ -161,7 +161,7 @@ This is purely syntactic sugar over nesting #if directives
 	  #end
    #end
 #end
-````
+```
 
 (I say almost equivalent because some of the whitespace in this example is significant. If you remove the indentation from the two examples, they produce identical results. )
 
@@ -175,10 +175,10 @@ Strings come in two forms - single and double quoted.  Single strings are treate
 
 You can even use directives in interpolated strings, although what you can do is limited as you can't include new lines.
 
-````
+```
 #set($x = "#foreach($i in [1..5])$i,")
 $x
-````
+```
 
 would output `1,2,3,4,5,`
 
@@ -191,7 +191,7 @@ If you need to use a quote character inside a string, you can use double quotes 
 #Lists
 TODO: Describe lists
 
-````
+```
 #set($list = [1.5, 'Jim', $product.Name, 9])
 $list.Add('Alice')
 $list.Remove('Jim')
@@ -201,37 +201,37 @@ The list contains $list.Count items
 #else
 	The list does not contain the number 9
 #end
-````
+```
 
 ##Range
 
 A range expression can be considered as a list containing every number between a start and end point in order.  For example`[6..3]` can be considered is equivalent to `[6,5,4,3]`.  Range expressions are most often used with a foreach directive when some kind of counter is required  For example
-````
+```
 #foreach($count in [5..1])
 $count...
 #end
 Thunderbirds are Go
-````
+```
 would output
-````
+```
 5...
 4...
 3...
 2...
 1...
 Thunderbirds are Go
-````
+```
 
 ##Mathematical Expressions
 
 TODO: Discuss precedence 
 
 For example, the first two expressions below will set $x to be 11. The second however will be 15
-````
+```
 #set($x = 1 + 2 * 5)
 #set($x = 1 + (2 * 5))
 #set($x = (1 + 2) * 5)
-````
+```
 
 ##Relational Expressions
 TODO: Equality & Comparison
