@@ -8,22 +8,28 @@
    * `#if(EXPRESSION) ... #elseif(EXPRESSION) ... #else ... #end`
 
 ##References
-* Variable: `$variable`
-* Property: `$variable.Property`
-* Method: `$variable.Method(...)`
-* Silent:   `$!reference` 
-* Formal:   `${reference}`
-* Silent Formal: `$!{reference}`
+* `$variable`
+* `$variable.Property`
+* `$variable.Method(...)`
+* `$variable[...]` (Index access)
+* `$!silentReference` 
+* `${formalReference}`
+* `$!{silentFormalReference}`
+
+##Comment
+
+* `##End of line comment`
+* `#* Block comment (may span multiple lines) *#`
 
 ##Expressions
 Type                | Example Syntax
 --------------------|-----------
-Reference:          | `$variable` `$variable.Property` `$variable.Method(...)` `$variable.Property.Method(...)..` 
-String              | `'Hello World'`
-Interpolated String | `"Hello $name"`
 Integer             | `1` `-74`
 Decimal             | `3.142` `-2.72`
 Boolean Literal     | `true` `false`
+String              | `'Hello World'`
+Interpolated String | `"Hello $name"`
+Reference:          | `$variable` `$variable.Property` `$variable.Method(...)` `$variable.Property.Method(...)..` `$variable[...]`
 List                | `[]` `[$expression]` `[1, $foo, "Hello", ...]`
 Range               | `[-2..2]` `[1..$count]`
 Parenthesised       | `(...)`
