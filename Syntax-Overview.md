@@ -24,7 +24,7 @@ The following however are not considered variables, and are rendered as text
 
 The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com`.
 
-#Properties & Methods
+###Properties & Methods
 
    Property `$reference.Property`
    Method `$reference.Method(<ARGUMENT LIST>)` (Where <ARGUMENT LIST> consists of 0 or more Expressions seperated by commas)
