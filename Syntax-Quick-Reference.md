@@ -44,7 +44,7 @@ Primary             | `(...)`
 Unary               | `!` ??`-`??
 Multiplicative      | `*` `/` `%`
 Additive            | `+` `-`
-Relational          | `<` `>` `<=` `>=`
-Equality            | `==` `!=`
-And                 | `&&`
-Or                  | `||`
+Relational          | `<` `>` `<=` `>=` `lt` `gt` `le` `ge`
+Equality            | `==` `!=` `eq` `ne`
+And                 | `&&` `and`
+Or                  | `||` `or`
