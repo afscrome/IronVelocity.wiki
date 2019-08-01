@@ -1,27 +1,41 @@
-##Directives
-* Set
-   * `#set($variable = EXPRESSION)`
-   * `#set($variable.Property = EXPRESSION)`
-* If
-   * `#if(EXPRESSION) ... #end`
-   * `#if(EXPRESSION) ... #else ... #end`
-   * `#if(EXPRESSION) ... #elseif(EXPRESSION) ... #else ... #end`
+## Directives
+### Set
 
-##References
-* `$variable`
-* `$variable.Property`
-* `$variable.Method(...)`
-* `$variable[...]` (Index access)
-* `$!silentReference` 
-* `${formalReference}`
-* `$!{silentFormalReference}`
+`#set($variable = EXPRESSION)`
 
-##Comment
+`#set($variable.Property = EXPRESSION)`
 
-* `##End of line comment`
-* `#* Block comment (may span multiple lines) *#`
+### If
 
-##Expressions
+`#if(EXPRESSION) ... #end`
+
+`#if(EXPRESSION) ... #else ... #end`
+
+`#if(EXPRESSION) ... #elseif(EXPRESSION) ... #else ... #end`
+
+## References
+`$variable`
+
+`$variable.Property`
+
+`$variable.Method(...)`
+
+`$variable[...]` (Index access)
+
+`$!silentReference` 
+
+`${formalReference}`
+
+`$!{silentFormalReference}`
+
+## Comment
+
+`##End of line comment`
+
+`#* Block comment (may span multiple lines) *#`
+
+## Expressions
+
 Type                | Example Syntax
 --------------------|-----------
 Integer             | `1` `-74`
@@ -40,17 +54,17 @@ Equality            | `$a == $b` `$c != 'hello'`
 Comparison          | `$i > 0` `10 < $x` `1.5 >= 4.9` `$x <= $y`
 Not                 | `!$bar`
 
-##Operator Precedence
+## Operator Precedence
 
 Highest precedence at the top
 
 Category            | Operators
 --------------------|-----------
 Primary             | `(...)`
-Unary               | `!` ??`-`??
+Unary               | `!`
 Multiplicative      | `*` `/` `%`
 Additive            | `+` `-`
 Relational          | `<` `>` `<=` `>=` `lt` `gt` `le` `ge`
 Equality            | `==` `!=` `eq` `ne`
 And                 | `&&` `and`
-Or                  | `||` `or`
+Or                  | `\|\|` `or`
