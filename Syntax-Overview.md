@@ -1,12 +1,12 @@
-#Velocity Syntax
+#V elocity Syntax
 
 TODO: This article is currently just a braindump.  It is very much work in progress)
 
-##References
+## References
 
 A reference allows you to render code to the output.  A reference is either a variable, or a series of method & property calls on a variable)
 
-###Variables
+### Variables
 
 The simplest reference is a variable - `$variable`.  This gets you the object in the current template named 'variable'.  A variable name must start with a letter (a-z or A-Z), but after that can contain any alphanumeric character as well as '-' and '_'.  The following are examples of valid variables:
 
@@ -24,12 +24,12 @@ The following however are not considered variables, and are rendered as text
 
 The variable ends at the invalid character, so `$name@example.com` will be output the value of `$name`, followed by `@example.com`.
 
-###Properties & Methods
+### Properties & Methods
 
    Property `$reference.Property`
    Method `$reference.Method(<ARGUMENT LIST>)` (Where <ARGUMENT LIST> consists of 0 or more Expressions seperated by commas)
 
-###Silent references
+### Silent references
 
 By default, if a reference is being rendered to output cannot be fully evaluated, the original reference is output.
 
@@ -71,7 +71,7 @@ would output
 
 Note that only the reference itself is silenced, any surrounding whitespace (including new lines) is not silenced)
  
-###Formal References
+### Formal References
 
 Sometimes 
 
@@ -90,7 +90,7 @@ ${length}X${width}
 
 Formal references can also be combined with silent references by inserting a `!` after the `$`. E.g. `$!{variable}`, `$!{$variable.Method().Property}`
    
-##Set Directive
+## Set Directive
 
 The set directive is used to assign a value to a variable.  You can assign simple literal values, as well as more complex expressions
 `#set($name = 'John')`
@@ -107,7 +107,7 @@ If the right hand side evaluates to null, then no assignment is made.  For examp
 $x
 ```
 
-##If Directive
+## If Directive
 
 The if directive can be used for conditional output. In the simplest case, the inner content is only output if the condition evaluates to TRUE.
 
@@ -165,11 +165,11 @@ This is purely syntactic sugar over nesting #if directives
 
 (I say almost equivalent because some of the whitespace in this example is significant. If you remove the indentation from the two examples, they produce identical results. )
 
-##Numeric Literals
+## Numeric Literals
 
-Numbers come in two forms, integers (`42`, `-5` and floating point numbers `3.142`, `-2.718`)
+Numbers come in two forms, integers (`42`, `-5`) and floating point numbers (`3.142`, `-2.718`)
 
-##Strings
+## Strings
 
 Strings come in two forms - single and double quoted.  Single strings are treated exactly as is - `'Hello $name'` evaluates to `Hello $name`.  Double quoted strings are interpolated and evaluated.  `"Hello $name"` would evaluate to `Hello Bob` (assuming $name is set to 'Bob')
 
@@ -184,11 +184,11 @@ would output `1,2,3,4,5,`
 
 If you need to use a quote character inside a string, you can use double quotes e.g. `'Jim''s Bag' or `"Jane said "Hello"" to Bob"`.
 
-##Boolean Literals
+## Boolean Literals
 
 `true` and `false`.  (Note, these are case sensitive)
 
-#Lists
+# Lists
 TODO: Describe lists
 
 ```
@@ -203,7 +203,7 @@ The list contains $list.Count items
 #end
 ```
 
-##Range
+## Range
 
 A range expression can be considered as a list containing every number between a start and end point in order.  For example`[6..3]` can be considered is equivalent to `[6,5,4,3]`.  Range expressions are most often used with a foreach directive when some kind of counter is required  For example
 ```
@@ -222,7 +222,7 @@ would output
 Thunderbirds are Go
 ```
 
-##Mathematical Expressions
+## Mathematical Expressions
 
 TODO: Discuss precedence 
 
@@ -233,10 +233,10 @@ For example, the first two expressions below will set $x to be 11. The second ho
 #set($x = (1 + 2) * 5)
 ```
 
-##Relational Expressions
+## Relational Expressions
 TODO: Equality & Comparison
 
-##Comments
+## Comments
 
 Comments allow you to put descriptive text into your template that can be seen when you're editing the template, but not shown when the template is rendered.  They can also be useful when troubleshooting as you can comment out portions of the code to stop them executing, then uncomment them as you're troubleshooting.
 
